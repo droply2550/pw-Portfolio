@@ -304,6 +304,7 @@ function getDefaultCerts() {
 // ==================== INITIALIZATION ====================
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initFireflies();
   initLanguage();
   initProfileUpload();
   initNavigation();
@@ -336,6 +337,182 @@ function applyTheme(theme) {
     icon.classList.remove('fa-moon');
     icon.classList.add('fa-sun');
   }
+}
+
+// ==================== BACKGROUND FIREFLIES ====================
+function initFireflies() {
+  const canvas = document.getElementById('fireflyCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const palettes = {
+    dark: {
+      core: [254, 243, 150],
+      mid: [250, 204, 21],
+      outer: [234, 179, 8],
+      coreAlpha: 0.92,
+      midAlpha: 0.45,
+      outerAlpha: 0.14
+    },
+    light: {
+      core: [64, 92, 122],
+      mid: [98, 125, 152],
+      outer: [130, 154, 177],
+      coreAlpha: 0.68,
+      midAlpha: 0.28,
+      outerAlpha: 0.08
+    }
+  };
+
+  let width = 0;
+  let height = 0;
+  let fireflies = [];
+  let rafId = null;
+  let lastTime = 0;
+  let darkMix = currentTheme === 'dark' ? 1 : 0;
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function createFirefly(randomPos = true) {
+    const depth = 0.65 + Math.random() * 0.55;
+    const baseRadius = (1.5 + Math.random() * 1.6) * depth;
+    const margin = 40;
+    return {
+      x: randomPos ? Math.random() * width : (Math.random() < 0.5 ? -margin : width + margin),
+      y: Math.random() * height,
+      angle: Math.random() * Math.PI * 2,
+      turnRate: (Math.random() - 0.5) * 0.02,
+      speed: (14 + Math.random() * 20) * depth,
+      wobblePhase: Math.random() * Math.PI * 2,
+      wobbleSpeed: 0.7 + Math.random() * 1.1,
+      pulsePhase: Math.random() * Math.PI * 2,
+      pulseSpeed: 1.0 + Math.random() * 1.6,
+      baseRadius,
+      haloRadius: baseRadius * (4.6 + Math.random() * 2.2),
+      depth
+    };
+  }
+
+  function syncFireflyCount() {
+    const area = width * height;
+    const targetCount = Math.max(16, Math.min(42, Math.round(area / 36000)));
+    while (fireflies.length < targetCount) {
+      fireflies.push(createFirefly(true));
+    }
+    if (fireflies.length > targetCount) {
+      fireflies.length = targetCount;
+    }
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    syncFireflyCount();
+  }
+
+  function drawFrame(now) {
+    if (!lastTime) lastTime = now;
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    const targetMix = currentTheme === 'dark' ? 1 : 0;
+    darkMix += (targetMix - darkMix) * Math.min(1, dt * 8);
+
+    const coreR = Math.round(lerp(palettes.light.core[0], palettes.dark.core[0], darkMix));
+    const coreG = Math.round(lerp(palettes.light.core[1], palettes.dark.core[1], darkMix));
+    const coreB = Math.round(lerp(palettes.light.core[2], palettes.dark.core[2], darkMix));
+
+    const midR = Math.round(lerp(palettes.light.mid[0], palettes.dark.mid[0], darkMix));
+    const midG = Math.round(lerp(palettes.light.mid[1], palettes.dark.mid[1], darkMix));
+    const midB = Math.round(lerp(palettes.light.mid[2], palettes.dark.mid[2], darkMix));
+
+    const outR = Math.round(lerp(palettes.light.outer[0], palettes.dark.outer[0], darkMix));
+    const outG = Math.round(lerp(palettes.light.outer[1], palettes.dark.outer[1], darkMix));
+    const outB = Math.round(lerp(palettes.light.outer[2], palettes.dark.outer[2], darkMix));
+
+    const baseCoreA = lerp(palettes.light.coreAlpha, palettes.dark.coreAlpha, darkMix);
+    const baseMidA = lerp(palettes.light.midAlpha, palettes.dark.midAlpha, darkMix);
+    const baseOutA = lerp(palettes.light.outerAlpha, palettes.dark.outerAlpha, darkMix);
+
+    ctx.clearRect(0, 0, width, height);
+
+    const reduceMotion = reducedMotionQuery.matches;
+    const margin = 45;
+
+    for (let i = 0; i < fireflies.length; i++) {
+      const f = fireflies[i];
+
+      if (!reduceMotion) {
+        f.wobblePhase += f.wobbleSpeed * dt;
+        f.turnRate += (Math.random() - 0.5) * 0.14 * dt;
+        f.turnRate = Math.max(-0.55, Math.min(0.55, f.turnRate));
+        f.angle += f.turnRate * dt + Math.sin(f.wobblePhase) * 0.45 * dt;
+
+        f.x += Math.cos(f.angle) * f.speed * dt;
+        f.y += Math.sin(f.angle) * f.speed * dt;
+
+        if (f.x < -margin) f.x = width + margin;
+        else if (f.x > width + margin) f.x = -margin;
+        if (f.y < -margin) f.y = height + margin;
+        else if (f.y > height + margin) f.y = -margin;
+      }
+
+      f.pulsePhase += f.pulseSpeed * (reduceMotion ? 0.35 : 1) * dt;
+      const pulse = 0.25 + 0.75 * Math.pow((Math.sin(f.pulsePhase) + 1) * 0.5, 1.5);
+      const intensity = pulse * (0.65 + 0.35 * f.depth);
+
+      const haloR = f.haloRadius * (0.85 + 0.25 * pulse);
+      const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, haloR);
+      grad.addColorStop(0, `rgba(${coreR}, ${coreG}, ${coreB}, ${(baseCoreA * intensity).toFixed(3)})`);
+      grad.addColorStop(0.24, `rgba(${midR}, ${midG}, ${midB}, ${(baseMidA * intensity).toFixed(3)})`);
+      grad.addColorStop(0.6, `rgba(${outR}, ${outG}, ${outB}, ${(baseOutA * intensity).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${outR}, ${outG}, ${outB}, 0)`);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, haloR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle crisp center dot so each firefly stays clearly defined
+      ctx.fillStyle = `rgba(${coreR}, ${coreG}, ${coreB}, ${(Math.min(1, baseCoreA * 1.05) * intensity).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.baseRadius * (0.75 + 0.25 * pulse), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(drawFrame);
+  }
+
+  function start() {
+    if (rafId !== null) return;
+    lastTime = 0;
+    rafId = requestAnimationFrame(drawFrame);
+  }
+
+  function stop() {
+    if (rafId === null) return;
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  start();
 }
 
 // ==================== LANGUAGE ====================
