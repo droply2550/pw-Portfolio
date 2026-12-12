@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Phonphiphat Wongsuwan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'Noto Sans Thai', 'sans-serif'] },
+          colors: {
+            navy: {
+              50: '#f0f4f8', 100: '#d9e2ec', 200: '#bcccdc', 300: '#9fb3c8',
+              400: '#829ab1', 500: '#627d98', 600: '#486581', 700: '#334e68',
+              800: '#243b53', 900: '#102a43', 950: '#0a1929',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* === Custom Scrollbar === */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #829ab1; border-radius: 4px; }
+    .dark ::-webkit-scrollbar-track { background: #1e293b; }
+    .dark ::-webkit-scrollbar-thumb { background: #486581; }
+
+    /* === Animations === */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(100px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(100px); }
+    }
+    .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    .animate-slide-down { animation: slideDown 0.3s ease-out forwards; }
+    .toast-in { animation: toastIn 0.4s ease-out forwards; }
+    .toast-out { animation: toastOut 0.3s ease-in forwards; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* === Timeline === */
+    .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #334e68, #bcccdc); transform: translateX(-50%); }
+    @media (max-width: 768px) { .timeline-line { left: 20px; } }
+
+    /* === Modal Overlay === */
+    .modal-overlay { background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+
+    /* === Profile Image Hover === */
+    .profile-img-wrapper:hover .profile-overlay { opacity: 1; }
+    .profile-overlay { transition: opacity 0.3s ease; }
+
+    /* === Gradient Text === */
+    .gradient-text {
+      background: linear-gradient(135deg, #334e68, #627d98);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .dark .gradient-text {
+      background: linear-gradient(135deg, #9fb3c8, #d9e2ec);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Active nav link */
+    .nav-link.active { color: #334e68; border-bottom: 2px solid #334e68; }
+    .dark .nav-link.active { color: #9fb3c8; border-bottom-color: #9fb3c8; }
+  </style>
+</head>
+<body class="bg-white dark:bg-navy-950 text-gray-800 dark:text-gray-200 font-sans transition-colors duration-300">
+
+  <!-- ======================= NAVBAR ======================= -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 bg-white/95 dark:bg-navy-950/95 backdrop-blur-md border-b border-gray-100 dark:border-navy-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-2 text-navy-800 dark:text-navy-100 font-bold text-lg">
+          <div class="w-8 h-8 bg-navy-700 dark:bg-navy-500 rounded-lg flex items-center justify-center text-white text-sm font-bold">PP</div>
+          <span class="hidden sm:inline">Portfolio</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#hero" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-navy-700 dark:hover:text-navy-300 transition-colors" data-i18n="nav_about">ข้อมูลส่วนตัว</a>
+          <a href="#education" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-navy-700 dark:hover:text-navy-300 transition-colors" data-i18n="nav_education">การศึกษา</a>
+          <a href="#skills" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-navy-700 dark:hover:text-navy-300 transition-colors" data-i18n="nav_skills">ทักษะ</a>
+          <a href="#experience" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-navy-700 dark:hover:text-navy-300 transition-colors" data-i18n="nav_experience">ประสบการณ์</a>
+          <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-navy-700 dark:hover:text-navy-300 transition-colors" data-i18n="nav_projects">ผลงาน</a>
+          <a href="#training" class="nav-link px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-navy-700 dark:hover:text-navy-300 transition-colors" data-i18n="nav_training">การฝึกอบรม</a>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Language Toggle -->
+          <button id="langToggle" class="px-3 py-1.5 text-xs font-bold rounded-full border-2 border-navy-700 dark:border-navy-400 text-navy-700 dark:text-navy-300 hover:bg-navy-700 hover:text-white dark:hover:bg-navy-500 dark:hover:text-white transition-all duration-200" title="Toggle Language">
+            TH / EN
+          </button>
+          <!-- Theme Toggle -->
+          <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-navy-800 transition-colors" title="Toggle Theme">
+            <i class="fas fa-sun text-lg" id="themeIcon"></i>
+          </button>
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-navy-800 transition-colors">
+            <i class="fas fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 animate-slide-down">
+        <div class="flex flex-col gap-1 pt-2 border-t border-gray-100 dark:border-navy-800">
+          <a href="#hero" class="mobile-nav-link px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-navy-800 rounded-lg transition-colors" data-i18n="nav_about">ข้อมูลส่วนตัว</a>
+          <a href="#education" class="mobile-nav-link px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-navy-800 rounded-lg transition-colors" data-i18n="nav_education">การศึกษา</a>
+          <a href="#skills" class="mobile-nav-link px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-navy-800 rounded-lg transition-colors" data-i18n="nav_skills">ทักษะ</a>
+          <a href="#experience" class="mobile-nav-link px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-navy-800 rounded-lg transition-colors" data-i18n="nav_experience">ประสบการณ์</a>
+          <a href="#projects" class="mobile-nav-link px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-navy-800 rounded-lg transition-colors" data-i18n="nav_projects">ผลงาน</a>
+          <a href="#training" class="mobile-nav-link px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-navy-800 rounded-lg transition-colors" data-i18n="nav_training">การฝึกอบรม</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================= HERO SECTION ======================= -->
+  <section id="hero" class="pt-24 pb-16 lg:pt-32 lg:pb-24 bg-gradient-to-br from-white via-navy-50/30 to-white dark:from-navy-950 dark:via-navy-900/50 dark:to-navy-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-16">
+        <!-- Text Content -->
+        <div class="flex-1 text-center lg:text-left animate-fade-in-up">
+          <p class="text-navy-600 dark:text-navy-300 font-medium mb-2" data-i18n="hero_greeting">สวัสดีครับ, ผมชื่อ</p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-2">
+            <span class="gradient-text" data-i18n="hero_name">พรพิพัฒน์ วงษสุวรรรณ์</span>
+          </h1>
+          <p class="text-lg sm:text-xl text-navy-500 dark:text-navy-300 font-medium mb-6" data-i18n="hero_title">นักศึกษา สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT)</p>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0" data-i18n="hero_bio">
+            นักศึกษาชั้นปีที่ 2 สาขาเทคโนโลยีสารสนเทศและการสื่อสาร มหาวิทยาลัยศรีปทุม 
+            มีความสนใจในด้าน Web Development และ Software Engineering พร้อมเรียนรู้เทคโนโลยีใหม่ๆ อยู่เสมอ
+          </p>
+
+          <!-- Info Badges -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-3 mb-8">
+            <span class="inline-flex items-center gap-2 px-4 py-2 bg-navy-50 dark:bg-navy-800 text-navy-700 dark:text-navy-200 rounded-full text-sm font-medium">
+              <i class="fas fa-graduation-cap"></i>
+              <span data-i18n="hero_gpax">GPAX: 3.XX</span>
+            </span>
+            <a href="mailto:ooy.wasana59@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 bg-navy-50 dark:bg-navy-800 text-navy-700 dark:text-navy-200 rounded-full text-sm font-medium hover:bg-navy-100 dark:hover:bg-navy-700 transition-colors">
+              <i class="fas fa-envelope"></i>
+              <span>ooy.wasana59@gmail.com</span>
+            </a>
+            <a href="tel:0968175693" class="inline-flex items-center gap-2 px-4 py-2 bg-navy-50 dark:bg-navy-800 text-navy-700 dark:text-navy-200 rounded-full text-sm font-medium hover:bg-navy-100 dark:hover:bg-navy-700 transition-colors">
+              <i class="fas fa-phone"></i>
+              <span>096-817-5693</span>
+            </a>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 bg-navy-700 hover:bg-navy-800 text-white rounded-xl font-medium transition-all duration-200 shadow-lg shadow-navy-700/25 hover:shadow-xl hover:shadow-navy-700/30 hover:-translate-y-0.5">
+              <i class="fas fa-briefcase"></i>
+              <span data-i18n="hero_view_work">ดูผลงาน</span>
+            </a>
+            <a href="#training" class="inline-flex items-center gap-2 px-6 py-3 border-2 border-navy-700 dark:border-navy-400 text-navy-700 dark:text-navy-300 hover:bg-navy-700 hover:text-white dark:hover:bg-navy-500 dark:hover:text-white rounded-xl font-medium transition-all duration-200 hover:-translate-y-0.5">
+              <i class="fas fa-certificate"></i>
+              <span data-i18n="hero_certs">ใบรับรอง</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Profile Image -->
+        <div class="flex-shrink-0 animate-fade-in-up" style="animation-delay: 0.2s;">
+          <div class="profile-img-wrapper relative group" id="profileImgWrapper">
+            <div class="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full overflow-hidden border-4 border-white dark:border-navy-700 shadow-2xl shadow-navy-200/50 dark:shadow-navy-900/50 bg-navy-100 dark:bg-navy-800 cursor-grab active:cursor-grabbing select-none" id="viewFullProfileBtn" title="คลิกเพื่อดูรูปเต็ม หรือลากเพื่อเลื่อนตำแหน่งรูป">
+              <img id="profileImg" src="profile.jpg" alt="Profile Photo" class="w-full h-full object-cover select-none pointer-events-none transition-transform duration-100" style="object-position: 50% 5%; transform: scale(1.3); transform-origin: center center;">
+            </div>
+            
+            <!-- Move hint badge below -->
+            <div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-navy-900/85 backdrop-blur-sm text-white px-3 py-0.5 rounded-full text-[11px] font-medium flex items-center gap-1.5 shadow-md opacity-75 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+              <i class="fas fa-arrows-alt text-[10px]"></i>
+              <span data-i18n="hero_drag_hint">ลากเพื่อขยับรูปได้</span>
+            </div>
+
+            <!-- Overlay with Quick Actions -->
+            <div class="profile-overlay absolute inset-0 rounded-full flex flex-col items-center justify-center gap-2 bg-navy-950/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+              <div class="flex flex-col gap-1.5 pointer-events-auto">
+                <button type="button" id="viewProfileModalBtn" class="px-4 py-1.5 bg-white text-navy-800 hover:bg-gray-100 rounded-full text-xs font-bold shadow-lg transition-transform hover:scale-105 flex items-center justify-center gap-1.5">
+                  <i class="fas fa-search-plus"></i>
+                  <span data-i18n="hero_view_photo">ดูรูปเต็ม</span>
+                </button>
+                <button type="button" id="resetProfilePosBtn" class="px-4 py-1.5 bg-navy-800/90 text-white hover:bg-navy-800 rounded-full text-xs font-bold shadow-lg transition-transform hover:scale-105 flex items-center justify-center gap-1.5 border border-white/20">
+                  <i class="fas fa-crosshairs"></i>
+                  <span data-i18n="hero_center_face">หน้าตรงกลาง</span>
+                </button>
+                <button type="button" id="changeProfileBtn" class="px-4 py-1.5 bg-navy-700 text-white hover:bg-navy-600 rounded-full text-xs font-bold shadow-lg transition-transform hover:scale-105 flex items-center justify-center gap-1.5">
+                  <i class="fas fa-camera"></i>
+                  <span data-i18n="hero_change_photo">เปลี่ยนรูปภาพ</span>
+                </button>
+              </div>
+            </div>
+            <input type="file" id="profileInput" accept="image/*" class="hidden">
+            <!-- Online Dot -->
+            <div class="absolute bottom-3 right-3 w-5 h-5 bg-green-400 rounded-full border-2 border-white dark:border-navy-700 animate-pulse" title="Active"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EDUCATION ======================= -->
+  <section id="education" class="py-16 lg:py-24 bg-gray-50/80 dark:bg-navy-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy-800 dark:text-navy-100 mb-3" data-i18n="edu_title">🎓 ประวัติการศึกษา</h2>
+        <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="edu_subtitle">ข้อมูลการศึกษาและผลการเรียน</p>
+        <div class="w-16 h-1 bg-navy-700 dark:bg-navy-400 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="bg-white dark:bg-navy-800/80 rounded-2xl shadow-lg shadow-gray-200/50 dark:shadow-navy-900/50 border border-gray-100 dark:border-navy-700 overflow-hidden hover:shadow-xl transition-shadow duration-300">
+          <div class="bg-gradient-to-r from-navy-700 to-navy-800 dark:from-navy-600 dark:to-navy-700 p-6">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center text-3xl">🏛️</div>
+              <div>
+                <h3 class="text-xl font-bold text-white" data-i18n="edu_university">มหาวิทยาลัยศรีปทุม</h3>
+                <p class="text-navy-200" data-i18n="edu_university_en">Sripatum University</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-navy-50 dark:bg-navy-700 rounded-lg flex items-center justify-center text-navy-600 dark:text-navy-300 flex-shrink-0">
+                  <i class="fas fa-book"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider" data-i18n="edu_degree_label">ระดับ</p>
+                  <p class="font-semibold text-gray-800 dark:text-gray-200" data-i18n="edu_degree">ปริญญาตรี (Bachelor's Degree)</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-navy-50 dark:bg-navy-700 rounded-lg flex items-center justify-center text-navy-600 dark:text-navy-300 flex-shrink-0">
+                  <i class="fas fa-laptop-code"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider" data-i18n="edu_major_label">สาขาวิชา</p>
+                  <p class="font-semibold text-gray-800 dark:text-gray-200" data-i18n="edu_major">เทคโนโลยีสารสนเทศและการสื่อสาร (ICT)</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-navy-50 dark:bg-navy-700 rounded-lg flex items-center justify-center text-navy-600 dark:text-navy-300 flex-shrink-0">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider" data-i18n="edu_year_label">ชั้นปี</p>
+                  <p class="font-semibold text-gray-800 dark:text-gray-200" data-i18n="edu_year">ชั้นปีที่ 2</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 bg-navy-50 dark:bg-navy-700 rounded-lg flex items-center justify-center text-navy-600 dark:text-navy-300 flex-shrink-0">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <div>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider" data-i18n="edu_gpa_label">เกรดเฉลี่ยสะสม</p>
+                  <p class="font-semibold text-gray-800 dark:text-gray-200">GPAX: 3.XX</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SKILLS ======================= -->
+  <section id="skills" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy-800 dark:text-navy-100 mb-3" data-i18n="skills_title">🛠️ ทักษะ</h2>
+        <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="skills_subtitle">เทคโนโลยีและเครื่องมือที่ใช้งาน</p>
+        <div class="w-16 h-1 bg-navy-700 dark:bg-navy-400 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Programming Languages -->
+        <div class="reveal bg-white dark:bg-navy-800/80 rounded-2xl p-6 shadow-lg shadow-gray-200/50 dark:shadow-navy-900/50 border border-gray-100 dark:border-navy-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center text-white text-xl mb-4">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3 class="font-bold text-lg text-navy-800 dark:text-navy-100 mb-3" data-i18n="skills_programming">Programming Languages</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">HTML5</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">CSS3</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">JavaScript</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Python</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Java</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">C</span>
+          </div>
+        </div>
+
+        <!-- Frontend -->
+        <div class="reveal bg-white dark:bg-navy-800/80 rounded-2xl p-6 shadow-lg shadow-gray-200/50 dark:shadow-navy-900/50 border border-gray-100 dark:border-navy-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="animation-delay:0.1s">
+          <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center text-white text-xl mb-4">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3 class="font-bold text-lg text-navy-800 dark:text-navy-100 mb-3">Frontend</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">React</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Vue.js</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Tailwind CSS</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Bootstrap</span>
+          </div>
+        </div>
+
+        <!-- Backend & Database -->
+        <div class="reveal bg-white dark:bg-navy-800/80 rounded-2xl p-6 shadow-lg shadow-gray-200/50 dark:shadow-navy-900/50 border border-gray-100 dark:border-navy-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="animation-delay:0.2s">
+          <div class="w-12 h-12 bg-gradient-to-br from-violet-500 to-violet-700 rounded-xl flex items-center justify-center text-white text-xl mb-4">
+            <i class="fas fa-server"></i>
+          </div>
+          <h3 class="font-bold text-lg text-navy-800 dark:text-navy-100 mb-3">Backend & Database</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Node.js</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Express</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">PHP</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">MySQL</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">MongoDB</span>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="reveal bg-white dark:bg-navy-800/80 rounded-2xl p-6 shadow-lg shadow-gray-200/50 dark:shadow-navy-900/50 border border-gray-100 dark:border-navy-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" style="animation-delay:0.3s">
+          <div class="w-12 h-12 bg-gradient-to-br from-amber-500 to-amber-700 rounded-xl flex items-center justify-center text-white text-xl mb-4">
+            <i class="fas fa-wrench"></i>
+          </div>
+          <h3 class="font-bold text-lg text-navy-800 dark:text-navy-100 mb-3">Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Git</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">GitHub</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">VS Code</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Figma</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Docker</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Postman</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">Looker Studio</span>
+            <span class="px-3 py-1 bg-navy-50 dark:bg-navy-700 text-navy-700 dark:text-navy-200 rounded-full text-xs font-medium">AI Tools (AI Basics)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WORK EXPERIENCE ======================= -->
+  <section id="experience" class="py-16 lg:py-24 bg-gray-50/80 dark:bg-navy-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy-800 dark:text-navy-100 mb-3" data-i18n="exp_title">💼 ประสบการณ์ทำงาน</h2>
+        <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="exp_subtitle">ประสบการณ์การฝึกงานและงาน Part-time</p>
+        <div class="w-16 h-1 bg-navy-700 dark:bg-navy-400 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="max-w-2xl mx-auto reveal">
+        <div class="bg-white dark:bg-navy-800/80 rounded-2xl shadow-lg shadow-gray-200/50 dark:shadow-navy-900/50 border border-gray-100 dark:border-navy-700 p-12 text-center">
+          <div class="w-20 h-20 bg-navy-50 dark:bg-navy-700 rounded-full flex items-center justify-center mx-auto mb-5">
+            <i class="fas fa-briefcase text-3xl text-navy-300 dark:text-navy-500"></i>
+          </div>
+          <p class="text-lg font-medium text-gray-400 dark:text-gray-500" data-i18n="exp_none">ยังไม่มีประสบการณ์</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROJECTS ======================= -->
+  <section id="projects" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy-800 dark:text-navy-100 mb-3" data-i18n="proj_title">📁 ผลงานของฉัน</h2>
+        <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="proj_subtitle">โปรเจกต์ที่ได้พัฒนาและเรียนรู้</p>
+        <div class="w-16 h-1 bg-navy-700 dark:bg-navy-400 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Filter Buttons & Add Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 reveal">
+        <div class="flex flex-wrap justify-center gap-2" id="projectFilters">
+          <button class="filter-btn active px-5 py-2 rounded-full text-sm font-medium bg-navy-700 text-white transition-all duration-200" data-filter="all" data-i18n="filter_all">ทั้งหมด</button>
+          <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-navy-800 text-gray-600 dark:text-gray-300 hover:bg-navy-700 hover:text-white transition-all duration-200" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-navy-800 text-gray-600 dark:text-gray-300 hover:bg-navy-700 hover:text-white transition-all duration-200" data-filter="frontend">Frontend</button>
+          <button class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-navy-800 text-gray-600 dark:text-gray-300 hover:bg-navy-700 hover:text-white transition-all duration-200" data-filter="backend">Backend</button>
+        </div>
+        <button id="addProjectBtn" class="inline-flex items-center gap-2 px-5 py-2.5 bg-navy-700 hover:bg-navy-800 text-white rounded-xl text-sm font-medium transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5">
+          <i class="fas fa-plus"></i>
+          <span data-i18n="proj_add">เพิ่มผลงานใหม่</span>
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Projects rendered by JS -->
+      </div>
+      <p id="noProjects" class="hidden text-center text-gray-400 dark:text-gray-500 py-12" data-i18n="proj_empty">ยังไม่มีผลงาน กดปุ่ม "เพิ่มผลงานใหม่" เพื่อเริ่มต้น</p>
+    </div>
+  </section>
+
+  <!-- ======================= TRAINING & CERTIFICATIONS ======================= -->
+  <section id="training" class="py-16 lg:py-24 bg-gray-50/80 dark:bg-navy-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="text-3xl sm:text-4xl font-bold text-navy-800 dark:text-navy-100 mb-3" data-i18n="cert_title">💻 การฝึกอบรม</h2>
+        <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="cert_subtitle">ใบรับรองและการฝึกอบรมที่ผ่านมา</p>
+        <div class="w-16 h-1 bg-navy-700 dark:bg-navy-400 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Add Cert Button -->
+      <div class="flex justify-center sm:justify-end mb-8 reveal">
+        <button id="addCertBtn" class="inline-flex items-center gap-2 px-5 py-2.5 bg-navy-700 hover:bg-navy-800 text-white rounded-xl text-sm font-medium transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5">
+          <i class="fas fa-plus"></i>
+          <span data-i18n="cert_add">เพิ่มใบรับรองใหม่</span>
+        </button>
+      </div>
+
+      <!-- Certifications Grid -->
+      <div id="certsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Certs rendered by JS -->
+      </div>
+      <p id="noCerts" class="hidden text-center text-gray-400 dark:text-gray-500 py-12" data-i18n="cert_empty">ยังไม่มีใบรับรอง กดปุ่ม "เพิ่มใบรับรองใหม่" เพื่อเริ่มต้น</p>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="bg-navy-900 dark:bg-navy-950 text-white py-12 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+        <div>
+          <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+            <div class="w-8 h-8 bg-navy-600 rounded-lg flex items-center justify-center text-sm font-bold">PP</div>
+            <span class="font-bold text-lg" data-i18n="footer_name">พรพิพัฒน์ วงษสุวรรรณ์</span>
+          </div>
+          <p class="text-navy-300 text-sm" data-i18n="footer_desc">นักศึกษา ICT มหาวิทยาลัยศรีปทุม</p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3" data-i18n="footer_contact">ติดต่อ</h4>
+          <div class="space-y-2 text-navy-300 text-sm">
+            <p><i class="fas fa-envelope mr-2"></i>ooy.wasana59@gmail.com</p>
+            <p><i class="fas fa-phone mr-2"></i>096-817-5693</p>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold mb-3" data-i18n="footer_follow">ติดตาม</h4>
+          <div class="flex justify-center md:justify-start gap-3">
+            <a href="#" class="w-10 h-10 bg-navy-800 hover:bg-navy-700 rounded-lg flex items-center justify-center transition-colors"><i class="fab fa-github"></i></a>
+            <a href="#" class="w-10 h-10 bg-navy-800 hover:bg-navy-700 rounded-lg flex items-center justify-center transition-colors"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="w-10 h-10 bg-navy-800 hover:bg-navy-700 rounded-lg flex items-center justify-center transition-colors"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-navy-800 mt-8 pt-8 text-center text-navy-400 text-sm">
+        <p>&copy; 2026 Phonphiphat Wongsuwan. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= PROJECT MODAL ======================= -->
+  <div id="projectModal" class="fixed inset-0 z-[60] hidden">
+    <div class="modal-overlay absolute inset-0" id="projectModalOverlay"></div>
+    <div class="relative flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white dark:bg-navy-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto animate-fade-in-up relative z-10">
+        <div class="sticky top-0 bg-white dark:bg-navy-800 border-b border-gray-100 dark:border-navy-700 px-6 py-4 flex items-center justify-between rounded-t-2xl">
+          <h3 id="projectModalTitle" class="text-lg font-bold text-navy-800 dark:text-navy-100" data-i18n="proj_modal_add">➕ เพิ่มผลงานใหม่</h3>
+          <button id="closeProjectModal" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-navy-700 text-gray-500 dark:text-gray-400 transition-colors">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="projectForm" class="p-6 space-y-4">
+          <input type="hidden" id="projectId">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="proj_form_title">ชื่อผลงาน</label>
+            <input type="text" id="projectTitle" required class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="proj_form_desc">รายละเอียด</label>
+            <textarea id="projectDesc" rows="3" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all resize-none"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="proj_form_category">ประเภท</label>
+              <select id="projectCategory" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all">
+                <option value="fullstack">Full-Stack</option>
+                <option value="frontend">Frontend</option>
+                <option value="backend">Backend</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="proj_form_tech">เทคโนโลยี</label>
+              <input type="text" id="projectTech" placeholder="React, Node.js, ..." class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="proj_form_link">ลิงก์โปรเจกต์</label>
+            <input type="url" id="projectLink" placeholder="https://github.com/..." class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="proj_form_image">📷 รูปภาพผลงาน</label>
+            <div id="projectImgPreview" class="hidden mb-2 relative">
+              <img id="projectImgPreviewImg" src="" alt="" class="w-full h-40 object-cover rounded-xl">
+              <button type="button" id="removeProjectImg" class="absolute top-2 right-2 w-7 h-7 bg-red-500 text-white rounded-full flex items-center justify-center text-xs hover:bg-red-600 transition-colors"><i class="fas fa-times"></i></button>
+            </div>
+            <label class="flex items-center justify-center gap-2 px-4 py-3 bg-gray-50 dark:bg-navy-700 border-2 border-dashed border-gray-300 dark:border-navy-600 rounded-xl cursor-pointer hover:border-navy-500 transition-colors">
+              <i class="fas fa-cloud-upload-alt text-gray-400"></i>
+              <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="proj_form_upload">คลิกเพื่ออัปโหลดรูปภาพ</span>
+              <input type="file" id="projectImgInput" accept="image/*" class="hidden">
+            </label>
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-2.5 bg-navy-700 hover:bg-navy-800 text-white rounded-xl font-medium transition-colors">
+              <i class="fas fa-save mr-2"></i><span data-i18n="btn_save">บันทึก</span>
+            </button>
+            <button type="button" id="cancelProjectModal" class="px-6 py-2.5 bg-gray-100 dark:bg-navy-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-navy-600 rounded-xl font-medium transition-colors" data-i18n="btn_cancel">ยกเลิก</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= CERTIFICATION MODAL ======================= -->
+  <div id="certModal" class="fixed inset-0 z-[60] hidden">
+    <div class="modal-overlay absolute inset-0" id="certModalOverlay"></div>
+    <div class="relative flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white dark:bg-navy-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto animate-fade-in-up relative z-10">
+        <div class="sticky top-0 bg-white dark:bg-navy-800 border-b border-gray-100 dark:border-navy-700 px-6 py-4 flex items-center justify-between rounded-t-2xl">
+          <h3 id="certModalTitle" class="text-lg font-bold text-navy-800 dark:text-navy-100" data-i18n="cert_modal_add">➕ เพิ่มใบรับรองใหม่</h3>
+          <button id="closeCertModal" class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-navy-700 text-gray-500 dark:text-gray-400 transition-colors">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="certForm" class="p-6 space-y-4">
+          <input type="hidden" id="certId">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="cert_form_title">ชื่อใบรับรอง / หลักสูตร</label>
+            <input type="text" id="certTitle" required class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all">
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="cert_form_issuer">ผู้ออกใบรับรอง</label>
+              <input type="text" id="certIssuer" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="cert_form_date">วันที่ได้รับ</label>
+              <input type="date" id="certDate" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="cert_form_desc">รายละเอียด</label>
+            <textarea id="certDesc" rows="2" class="w-full px-4 py-2.5 bg-gray-50 dark:bg-navy-700 border border-gray-200 dark:border-navy-600 rounded-xl text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none transition-all resize-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" data-i18n="cert_form_pdf">📎 แนบไฟล์ PDF</label>
+            <div id="certPdfPreview" class="hidden mb-2 p-3 bg-navy-50 dark:bg-navy-700 rounded-xl flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-file-pdf text-red-500 text-lg"></i>
+                <span id="certPdfName" class="text-sm text-gray-700 dark:text-gray-300 truncate max-w-[200px]"></span>
+              </div>
+              <button type="button" id="removeCertPdf" class="text-red-500 hover:text-red-600 transition-colors"><i class="fas fa-times"></i></button>
+            </div>
+            <label class="flex items-center justify-center gap-2 px-4 py-3 bg-gray-50 dark:bg-navy-700 border-2 border-dashed border-gray-300 dark:border-navy-600 rounded-xl cursor-pointer hover:border-navy-500 transition-colors">
+              <i class="fas fa-paperclip text-gray-400"></i>
+              <span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="cert_form_upload">คลิกเพื่อแนบไฟล์ PDF</span>
+              <input type="file" id="certPdfInput" accept=".pdf" class="hidden">
+            </label>
+          </div>
+          <div class="flex gap-3 pt-2">
+            <button type="submit" class="flex-1 py-2.5 bg-navy-700 hover:bg-navy-800 text-white rounded-xl font-medium transition-colors">
+              <i class="fas fa-save mr-2"></i><span data-i18n="btn_save">บันทึก</span>
+            </button>
+            <button type="button" id="cancelCertModal" class="px-6 py-2.5 bg-gray-100 dark:bg-navy-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-navy-600 rounded-xl font-medium transition-colors" data-i18n="btn_cancel">ยกเลิก</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= DELETE CONFIRMATION MODAL ======================= -->
+  <div id="deleteModal" class="fixed inset-0 z-[70] hidden">
+    <div class="modal-overlay absolute inset-0" id="deleteModalOverlay"></div>
+    <div class="relative flex items-center justify-center min-h-screen p-4">
+      <div class="bg-white dark:bg-navy-800 rounded-2xl shadow-2xl w-full max-w-sm animate-fade-in-up relative z-10 p-6 text-center">
+        <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-trash-alt text-2xl text-red-500"></i>
+        </div>
+        <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-2" data-i18n="delete_title">ยืนยันการลบ</h3>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-6" data-i18n="delete_msg">คุณต้องการลบรายการนี้หรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้</p>
+        <div class="flex gap-3">
+          <button id="confirmDelete" class="flex-1 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-medium transition-colors" data-i18n="btn_delete">ลบ</button>
+          <button id="cancelDelete" class="flex-1 py-2.5 bg-gray-100 dark:bg-navy-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-navy-600 rounded-xl font-medium transition-colors" data-i18n="btn_cancel">ยกเลิก</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= IMAGE VIEWER LIGHTBOX ======================= -->
+  <div id="imageViewerModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md">
+    <div class="relative max-w-xl w-full flex flex-col items-center animate-fade-in-up">
+      <button id="closeImageViewer" class="absolute -top-12 right-0 w-10 h-10 bg-white/20 hover:bg-white/40 text-white rounded-full flex items-center justify-center transition-colors text-lg" title="ปิด">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="w-full bg-navy-900 rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex items-center justify-center p-3">
+        <img id="imageViewerImg" src="profile.jpg" alt="Student Profile Full" class="max-w-full max-h-[75vh] rounded-xl object-contain shadow-md">
+      </div>
+      <div class="mt-4 flex items-center gap-3">
+        <a id="imageViewerDownload" href="profile.jpg" download="profile-phonphiphat.jpg" class="px-5 py-2.5 bg-navy-700 hover:bg-navy-600 text-white rounded-xl text-sm font-medium transition-all shadow-lg flex items-center gap-2 hover:scale-105">
+          <i class="fas fa-download"></i>
+          <span data-i18n="btn_download_img">ดาวน์โหลดรูปต้นฉบับ</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= TOAST CONTAINER ======================= -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[80] space-y-3"></div>
+
+  <!-- ======================= JAVASCRIPT ======================= -->
+  <script src="app.js"></script>
+</body>
+</html>
